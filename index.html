@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a9dcd6">
+  <meta name="description" content="同じうんちを2枚見つけて流す、ひとり用タイムアタックゲーム">
+  <title>うんちペア</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💩</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="menu" class="menu">
+    <div class="menu-art" id="menu-art"></div>
+    <h1>うんちペア</h1>
+    <p class="lead">同じうんちを2枚つづけてタップ。<br>ぜんぶ流すまでの時間を縮めよう。</p>
+    <ul id="levels" class="levels"></ul>
+  </main>
+
+  <main id="game" class="game" hidden>
+    <header class="bar">
+      <button type="button" class="btn" id="back">もどる</button>
+      <div class="clock">
+        <span id="timer" class="timer" role="timer" aria-live="off">0.00</span>
+        <span id="best" class="best"></span>
+      </div>
+      <button type="button" class="btn" id="restart">やり直し</button>
+    </header>
+    <div class="stage"><div id="board" class="board"></div></div>
+  </main>
+
+  <dialog id="result" class="result" aria-labelledby="result-title">
+    <h2 id="result-title">ぜんぶ流した！</h2>
+    <p id="result-level" class="result-level"></p>
+    <p id="result-time" class="result-time"></p>
+    <p id="result-note" class="result-note"></p>
+    <button type="button" class="btn btn-main" id="again">もう一回</button>
+    <button type="button" class="btn" id="to-menu">難易度をえらぶ</button>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
