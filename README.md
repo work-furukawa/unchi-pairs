@@ -23,4 +23,5 @@ npm test
 - `js/records.js` 自己ベストの保存とタイム表示
 - `js/art.js` うんちの絵柄（SVG）
 - `js/sound.js` 効果音・BGM（Web Audio で合成）とON/OFF
+- `assets/logo.svg` タイトル横のロゴ
 - `js/main.js` 画面とタイマー

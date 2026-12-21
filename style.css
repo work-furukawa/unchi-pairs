@@ -67,6 +67,9 @@ button {
 .menu-art svg { width: 84px; }
 .menu-art svg:nth-child(2) { width: 124px; margin: 0 -6px; }
 h1 { margin: 4px 0 0; font-size: clamp(2.5rem, 12vw, 3.4rem); line-height: 1.2; }
+/* ロゴは文字と同じ高さ（1em）にそろえる */
+.title { display: flex; justify-content: center; align-items: center; gap: .15em; }
+.logo { width: auto; height: 1em; flex: none; }
 .lead { margin: 8px 0 20px; line-height: 1.7; }
 .levels { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .level {
