@@ -1,6 +1,7 @@
 import { LEVELS, createDeck, createGame, tap } from './game.js';
 import { DESIGNS, renderDesign, renderSpare } from './art.js';
 import { createRecords, formatTime } from './records.js';
+import { createSound } from './sound.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -12,7 +13,9 @@ function getStorage() {
   }
 }
 
-const records = createRecords(getStorage());
+const storage = getStorage();
+const records = createRecords(storage);
+const sound = createSound({ storage, AudioContext: window.AudioContext ?? window.webkitAudioContext });
 let level = null;
 let game = null;
 let startedAt = 0;
@@ -20,6 +23,7 @@ let frame = 0;
 
 function showMenu() {
   cancelAnimationFrame(frame);
+  sound.stopBgm();
   game = null;
   $('game').hidden = true;
   $('menu').hidden = false;
@@ -46,11 +50,13 @@ function startGame(nextLevel) {
   )).join('');
 
   const best = records.get(level.id);
-  $('best').textContent = `${level.id} ベスト ${best === null ? '--' : formatTime(best)}`;
+  $('best-level').textContent = `${level.id} `;
+  $('best').textContent = best === null ? '--' : formatTime(best);
   $('timer').textContent = formatTime(0);
   $('menu').hidden = true;
   $('game').hidden = false;
 
+  sound.startBgm();
   startedAt = performance.now();
   frame = requestAnimationFrame(tick);
 }
@@ -67,6 +73,7 @@ function tapCard(card) {
   const previous = game.selected;
   const result = tap(game, index);
   if (result === 'ignored') return;
+  sound.play({ miss: 'miss', match: 'match', clear: 'match' }[result] ?? 'tap');
 
   const cards = $('board').children;
   const first = previous === null ? null : cards[previous];
@@ -98,6 +105,7 @@ function tapCard(card) {
 
 function finish(ms) {
   cancelAnimationFrame(frame);
+  sound.stopBgm();
   const { time, previous, isBest } = records.submit(level.id, ms);
   $('timer').textContent = formatTime(time);
   $('result-level').textContent = level.id;
@@ -144,6 +152,27 @@ $('to-menu').addEventListener('click', () => {
   showMenu();
 });
 $('result').addEventListener('cancel', showMenu); // Esc や端末の「戻る」
+
+const soundButtons = document.querySelectorAll('.sound-toggle');
+function showSoundState() {
+  for (const button of soundButtons) {
+    button.hidden = !sound.supported;
+    button.setAttribute('aria-pressed', String(sound.enabled));
+  }
+}
+for (const button of soundButtons) {
+  button.addEventListener('click', () => {
+    if (sound.toggle()) sound.play('tap');
+    showSoundState();
+  });
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) sound.pause();
+  else sound.resume();
+});
+// iOS は裏から戻った後の再開にも指を離す操作が必要なことがある
+document.addEventListener('click', () => sound.resume());
+showSoundState();
 
 $('menu-art').innerHTML = [2, 0, 11].map(renderDesign).join('');
 showMenu();

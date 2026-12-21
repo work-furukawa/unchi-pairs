@@ -22,4 +22,5 @@ npm test
 - `js/game.js` 難易度・配り方・ペア判定
 - `js/records.js` 自己ベストの保存とタイム表示
 - `js/art.js` うんちの絵柄（SVG）
+- `js/sound.js` 効果音・BGM（Web Audio で合成）とON/OFF
 - `js/main.js` 画面とタイマー

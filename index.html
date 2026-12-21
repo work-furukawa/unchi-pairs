@@ -11,6 +11,7 @@
 </head>
 <body>
   <main id="menu" class="menu">
+    <button type="button" class="btn sound-toggle" aria-label="音"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     <div class="menu-art" id="menu-art"></div>
     <h1>うんちペア</h1>
     <p class="lead">同じうんちを2枚つづけてタップ。<br>ぜんぶ流すまでの時間を縮めよう。</p>
@@ -19,10 +20,13 @@
 
   <main id="game" class="game" hidden>
     <header class="bar">
-      <button type="button" class="btn" id="back">もどる</button>
+      <div class="bar-left">
+        <button type="button" class="btn" id="back">もどる</button>
+        <button type="button" class="btn sound-toggle" aria-label="音"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+      </div>
       <div class="clock">
         <span id="timer" class="timer" role="timer" aria-live="off">0.00</span>
-        <span id="best" class="best"></span>
+        <span class="best"><span id="best-level" class="best-level"></span>ベスト <span id="best"></span></span>
       </div>
       <button type="button" class="btn" id="restart">やり直し</button>
     </header>
