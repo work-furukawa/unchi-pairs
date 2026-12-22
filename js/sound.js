@@ -67,6 +67,10 @@ export function createSound({ storage, AudioContext }) {
       note(c, c.destination, { type: 'triangle', from: hz(84), at: t, length: 0.12, volume: 0.26 });
       note(c, c.destination, { type: 'triangle', from: hz(91), at: t + 0.08, length: 0.35, volume: 0.26 });
     },
+    // カウントダウンの「ピッ」
+    count: (c) => note(c, c.destination, { type: 'triangle', from: hz(76), length: 0.15, volume: 0.25 }),
+    // GO! の「ポーン」
+    go: (c) => note(c, c.destination, { type: 'triangle', from: hz(88), length: 0.5, volume: 0.28 }),
     // ブブッ
     miss: (c) => {
       const filter = c.createBiquadFilter();

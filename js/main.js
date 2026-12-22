@@ -2,6 +2,7 @@ import { LEVELS, createDeck, createGame, tap } from './game.js';
 import { DESIGNS, renderDesign, renderSpare } from './art.js';
 import { createRecords, formatTime } from './records.js';
 import { createSound } from './sound.js';
+import { startCountdown } from './countdown.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -20,10 +21,22 @@ let level = null;
 let game = null;
 let startedAt = 0;
 let frame = 0;
+let playing = false; // カウントダウン中は false
+let cancelCountdown = () => {};
+let goTimer = 0;
 
-function showMenu() {
+/** 進行中のカウントダウン・タイマー・BGMをすべて止める */
+function stopRound() {
+  cancelCountdown();
+  clearTimeout(goTimer);
   cancelAnimationFrame(frame);
   sound.stopBgm();
+  playing = false;
+  $('countdown').hidden = true;
+}
+
+function showMenu() {
+  stopRound();
   game = null;
   $('game').hidden = true;
   $('menu').hidden = false;
@@ -37,7 +50,7 @@ function showMenu() {
 }
 
 function startGame(nextLevel) {
-  cancelAnimationFrame(frame);
+  stopRound();
   level = nextLevel;
   game = createGame(createDeck(level.short * level.long, DESIGNS.length));
 
@@ -56,9 +69,38 @@ function startGame(nextLevel) {
   $('menu').hidden = true;
   $('game').hidden = false;
 
-  sound.startBgm();
-  startedAt = performance.now();
-  frame = requestAnimationFrame(tick);
+  // 絵柄はカウントダウンが終わるまで隠し、操作も受け付けない
+  board.classList.add('is-waiting');
+  board.inert = true;
+  const countdown = $('countdown');
+  cancelCountdown = startCountdown({
+    onStep: (label) => {
+      showCount(label);
+      sound.play('count');
+    },
+    onGo: () => {
+      showCount('GO!');
+      sound.play('go');
+      board.classList.remove('is-waiting');
+      board.inert = false;
+      playing = true;
+      sound.startBgm();
+      startedAt = performance.now();
+      frame = requestAnimationFrame(tick);
+      goTimer = setTimeout(() => { countdown.hidden = true; }, 600);
+    },
+  });
+}
+
+function showCount(label) {
+  const countdown = $('countdown');
+  countdown.hidden = false;
+  countdown.textContent = label;
+  countdown.classList.toggle('is-go', label === 'GO!');
+  // 数字が変わるたびにアニメーションを最初から再生する
+  countdown.classList.remove('pop');
+  void countdown.offsetWidth;
+  countdown.classList.add('pop');
 }
 
 function tick() {
@@ -68,7 +110,7 @@ function tick() {
 }
 
 function tapCard(card) {
-  if (!game || !card) return;
+  if (!game || !playing || !card) return;
   const index = Number(card.dataset.index);
   const previous = game.selected;
   const result = tap(game, index);
@@ -104,8 +146,7 @@ function tapCard(card) {
 }
 
 function finish(ms) {
-  cancelAnimationFrame(frame);
-  sound.stopBgm();
+  stopRound();
   const { time, previous, isBest } = records.submit(level.id, ms);
   $('timer').textContent = formatTime(time);
   $('result-level').textContent = level.id;
