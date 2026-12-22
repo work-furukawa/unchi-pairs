@@ -38,8 +38,8 @@ test('最初はON、切り替えは保存されて次回も有効', () => {
   assert.equal(createSound({ storage, AudioContext: Context }).enabled, true);
 });
 
-test('タップ・ペア・ミスで音が鳴る', () => {
-  for (const name of ['tap', 'match', 'miss']) {
+test('タップ・ペア・ミス・カウントダウンで音が鳴る', () => {
+  for (const name of ['tap', 'match', 'miss', 'count', 'go']) {
     const { Context, log } = fakeAudio();
     createSound({ storage: fakeStorage(), AudioContext: Context }).play(name);
     assert.ok(log.started > 0, name);

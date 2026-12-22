@@ -116,6 +116,7 @@ h1 { margin: 4px 0 0; font-size: clamp(2.5rem, 12vw, 3.4rem); line-height: 1.2; 
 .best { font-size: .75rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 .stage {
+  position: relative;
   flex: 1;
   min-height: 0;
   margin: 8px;
@@ -169,6 +170,31 @@ h1 { margin: 4px 0 0; font-size: clamp(2.5rem, 12vw, 3.4rem); line-height: 1.2; 
   transition: opacity .25s;
 }
 .card.miss { animation: shake .22s; }
+.board.is-waiting .card svg { visibility: hidden; }
+.countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-size: clamp(5rem, 30cqmin, 11rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--pink);
+  /* 濃い縁取りで、どんな背景の上でも読めるように */
+  -webkit-text-stroke: .06em var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 .05em 0 var(--ink);
+}
+.countdown.is-go { color: var(--yellow); }
+.countdown.pop { animation: pop .8s ease-out both; }
+.countdown.is-go.pop { animation-duration: .6s; }
+@keyframes pop {
+  from { transform: scale(1.6); opacity: 0; }
+  20% { transform: scale(1); opacity: 1; }
+  80% { opacity: 1; }
+  to { opacity: 0; }
+}
 .spare { background: transparent; border: 2px dashed var(--sub); opacity: .65; }
 @keyframes shake {
   25% { transform: translateX(-4px); }
@@ -212,5 +238,6 @@ h1 { margin: 4px 0 0; font-size: clamp(2.5rem, 12vw, 3.4rem); line-height: 1.2; 
 }
 @media (prefers-reduced-motion: reduce) {
   .card.miss { animation: none; }
+  .countdown.pop { animation: none; }
   .card.matched { transition: none; }
 }

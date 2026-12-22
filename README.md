@@ -29,4 +29,5 @@ npm test
 - `js/art.js` うんちの絵柄（SVG）
 - `js/sound.js` 効果音・BGM（Web Audio で合成）とON/OFF
 - `assets/logo.svg` タイトル横のロゴ
+- `js/countdown.js` 開始前の 3, 2, 1, GO!
 - `js/main.js` 画面とタイマー
