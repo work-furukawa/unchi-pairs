@@ -17,6 +17,11 @@ ES Modules を使っているため、`index.html` を直接ダブルクリッ�
 npm test
 ```
 
+## CI（GitHub Actions）
+
+- `.github/workflows/test.yml` main への push と PR でテストを実行
+- `.github/workflows/assign-author.yml` PR を作ると作成者を Assignees に設定
+
 ## 構成
 
 - `js/game.js` 難易度・配り方・ペア判定
