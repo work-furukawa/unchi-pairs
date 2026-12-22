@@ -1,0 +1,34 @@
+name: assign author
+
+# フォークからのPRでも書き込み権限のトークンで動くよう pull_request_target を使う。
+# PRのコードはチェックアウトも実行もしない（安全のため、この方針を変えないこと）。
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  assign:
+    # Bot（Dependabot など）は担当者に設定できない
+    if: github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: PR作成者を Assignees に追加
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          assigned=$(gh api --method POST "repos/$REPO/issues/$PR_NUMBER/assignees" \
+            -f "assignees[]=$AUTHOR" --jq 'any(.assignees[]; .login == env.AUTHOR)')
+          if [ "$assigned" = true ]; then
+            echo "@$AUTHOR を Assignees に追加しました"
+          else
+            # 権限の無いユーザーは GitHub が黙って無視するので、失敗にせず警告だけ出す
+            echo "::warning::$AUTHOR は Assignees に設定できませんでした（リポジトリへの権限が無い可能性）"
+          fi
