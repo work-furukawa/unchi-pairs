@@ -2,14 +2,6 @@
 
 同じ絵柄のうんちを2枚つづけてタップし、全ペアを消すまでの時間を縮めるひとり用ゲームです。
 
-**▶ 遊ぶ: https://work-furukawa.github.io/unchi-pairs/**
-
-| <img src="assets/icon-pc.svg" width="72" alt=""> | <img src="assets/icon-phone.svg" width="72" alt=""> |
-|:---:|:---:|
-| PC | スマホ |
-
-PCでもスマホでも、ブラウザだけで遊べます。インストールは不要です。
-
 ## 遊び方
 
 - 難易度(easy / normal / hard / super / hell)を選ぶと、カウントダウンのあとに始まります
@@ -19,6 +11,14 @@ PCでもスマホでも、ブラウザだけで遊べます。インストール
 - 全ペアを消すまでの時間が記録になります
 - ベストタイムは難易度ごとに、遊んでいるブラウザに保存されます
 - 右上のスピーカーのボタンで、効果音とBGMのON/OFFを切り替えられます
+
+**▶ 遊ぶ: https://work-furukawa.github.io/unchi-pairs/**
+
+| <img src="assets/icon-pc.svg" width="72" alt=""> | <img src="assets/icon-phone.svg" width="72" alt=""> |
+|:---:|:---:|
+| PC | スマホ |
+
+PCでもスマホでも、ブラウザだけで遊べます。インストールは不要です。
 
 ## 開発
 
